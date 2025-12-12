@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoVerse | Health Hub</title>
+<link rel="stylesheet" href="style.css">
+<script>
+function calcBMI() {
+  const w = parseFloat(document.getElementById("weight").value);
+  const h = parseFloat(document.getElementById("height").value) / 100;
+  const result = (w / (h * h)).toFixed(1);
+  document.getElementById("bmi-result").innerText = "Your BMI: " + result;
+}
+function randomTip() {
+  const tips = [
+    "Drink 8 glasses of water daily 💧",
+    "Stretch every morning 🧘‍♂️",
+    "Take small study breaks 📚",
+    "Eat more fruits & veggies 🍎",
+    "Sleep at least 7 hours 💤"
+  ];
+  document.getElementById("tip").innerText = tips[Math.floor(Math.random() * tips.length)];
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>💪 NeoVerse Health Hub</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<section class="cards">
+  <div class="card">
+    <h3>BMI Calculator</h3>
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+    <button onclick="calcBMI()">Check</button>
+    <p id="bmi-result"></p>
+  </div>
+
+  <div class="card">
+    <h3>Daily Health Tip</h3>
+    <button onclick="randomTip()">Show Tip</button>
+    <p id="tip"></p>
+  </div>
+</section>
+
+</body>
+</html>

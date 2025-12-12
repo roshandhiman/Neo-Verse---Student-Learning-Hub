@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniVerse | Useful Tools</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tool-box { background: rgba(255,255,255,0.1); padding:20px; border-radius:10px; margin:20px 0; }
+    input, textarea { width:100%; padding:10px; border:none; border-radius:5px; margin-top:5px; }
+    button { margin-top:10px; background:#00c3ff; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; }
+    button:hover { background:#007bff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛠️ Useful Tools</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="library.html">Library</a>
+      <a href="study.html">Study</a>
+      <a href="health.html">Health</a>
+      <a href="games.html">Games</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Handy Tools for Daily Use</h2>
+
+    <div class="tool-box">
+      <h3>🧮 Calculator</h3>
+      <input type="text" id="calcInput" placeholder="Enter expression e.g. 10+20*2">
+      <button onclick="calculate()">Calculate</button>
+      <p id="calcResult"></p>
+    </div>
+
+    <div class="tool-box">
+      <h3>📝 Notes App</h3>
+      <textarea id="noteText" rows="5" placeholder="Write your notes..."></textarea>
+      <button onclick="saveNote()">Save Note</button>
+      <p id="savedNote"></p>
+    </div>
+
+    <div class="tool-box">
+      <h3>💭 Random Motivational Quote</h3>
+      <button onclick="newQuote()">Get Quote</button>
+      <p id="quote"></p>
+    </div>
+  </main>
+
+  <footer>© 2025 UniVerse | Created by Roshanpreet Singh Dhiman</footer>
+
+  <script>
+    function calculate() {
+      const input = document.getElementById('calcInput').value;
+      try {
+        document.getElementById('calcResult').innerText = 'Result: ' + eval(input);
+      } catch {
+        document.getElementById('calcResult').innerText = 'Invalid Expression!';
+      }
+    }
+
+    function saveNote() {
+      const text = document.getElementById('noteText').value;
+      localStorage.setItem('note', text);
+      document.getElementById('savedNote').innerText = 'Note Saved!';
+    }
+
+    function newQuote() {
+      const quotes = [
+        "Dream big, work hard.",
+        "Discipline beats motivation.",
+        "Your potential is endless.",
+        "Learn. Build. Grow.",
+        "Success is earned, not given."
+      ];
+      document.getElementById('quote').innerText =
+        quotes[Math.floor(Math.random() * quotes.length)];
+    }
+  </script>
+</body>
+</html>
